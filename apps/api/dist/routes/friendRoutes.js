@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const friendController_1 = require("../controllers/friendController");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.get("/", auth_1.requireAuth, friendController_1.listFriends);
+router.get("/requests", auth_1.requireAuth, friendController_1.listFriendRequests);
+router.post("/request", auth_1.requireAuth, friendController_1.sendFriendRequest);
+router.post("/accept", auth_1.requireAuth, friendController_1.acceptFriendRequest);
+router.post("/reject", auth_1.requireAuth, friendController_1.rejectFriendRequest);
+router.post("/remove", auth_1.requireAuth, friendController_1.removeFriend);
+exports.default = router;

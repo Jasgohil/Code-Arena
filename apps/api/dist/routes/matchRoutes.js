@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const matchController_1 = require("../controllers/matchController");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.post("/submit", auth_1.requireAuth, matchController_1.submitCode);
+router.post("/:matchId/start", auth_1.requireAuth, matchController_1.startMatch);
+router.post("/:matchId/evaluate", auth_1.requireAuth, matchController_1.evaluateMatch);
+exports.default = router;

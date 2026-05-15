@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const tournamentController_1 = require("../controllers/tournamentController");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.get("/", tournamentController_1.listTournaments);
+router.post("/", auth_1.requireAuth, tournamentController_1.createTournament);
+router.post("/:tournamentId/register", auth_1.requireAuth, tournamentController_1.registerTeam);
+router.post("/:tournamentId/bracket", auth_1.requireAuth, tournamentController_1.generateBracketForTournament);
+router.post("/:tournamentId/advance", auth_1.requireAuth, tournamentController_1.advanceTournament);
+exports.default = router;
